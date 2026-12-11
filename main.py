@@ -213,8 +213,8 @@ def solve() -> None:
             else:
                 answers[qi2] = -1 if dist[t] == INF else dist[t]
 
-        out = "\n".join(str(a) for a in answers)
-        sys.stdout.write(out + "\n" if out else "")
+    out = "\n".join(str(a) for a in answers)
+    sys.stdout.write(out + "\n" if out else "")
 
 
 if __name__ == "__main__":
