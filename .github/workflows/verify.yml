@@ -1,0 +1,23 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run correctness tests
+        run: |
+          python3 tests/cases.py
+          python3 tests/bidir_fuzz.py
+      - name: Smoke test on the example from the README
+        run: |
+          printf '4 4 3\n1 2 1\n2 3 2\n1 3 5\n3 4 1\n1 4\n1 3\n2 4\n' | python3 main.py > /tmp/smoke.out
+          printf '4\n3\n3\n' > /tmp/smoke.expected
+          diff -u /tmp/smoke.expected /tmp/smoke.out
